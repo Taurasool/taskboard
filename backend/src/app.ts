@@ -1,14 +1,16 @@
+
 import cors from "cors";
 import express from "express";
 import type { AnyRouter } from "@orpc/server";
 import { mountOpenApiRoutes } from "./routes/openapi.routes.js";
+import { apiRouter } from "./api.js";
 
 export function createApp(router: AnyRouter) {
   const app = express();
 
   app.use(cors());
-  mountOpenApiRoutes(app, router);
   app.use(express.json());
+  mountOpenApiRoutes(app, router);
 
   app.get("/", (_request, response) => {
     response.json({
@@ -65,3 +67,8 @@ export function createApp(router: AnyRouter) {
 
   return app;
 }
+
+// Vercel serverless entry point
+const app = createApp(apiRouter);
+
+export default app;
